@@ -1,0 +1,15 @@
+{
+  "name": "color-export",
+  "version": "0.1.0",
+  "description": "Export engine for COLOR grading deliverables",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^4.21.2",
+    "xml2js": "^0.6.2"
+  }
+}

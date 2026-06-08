@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  orchestrator:
+    image: golang:1.21
+    working_dir: /app
+    command: sh -c "go mod tidy && go run ./main.go"
+    volumes:
+      - ./orchestrator:/app
+      - ./test-assets:/data
+    ports:
+      - "8080:8080"
+    networks:
+      - color-net
+
+  ml-worker:
+    image: python:3.11-slim
+    working_dir: /app
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"
+    volumes:
+      - ./ml-worker:/app
+      - ./test-assets:/data
+    ports:
+      - "8000:8000"
+    networks:
+      - color-net
+
+  export-engine:
+    image: node:20
+    working_dir: /app
+    command: sh -c "npm install && node index.js"
+    volumes:
+      - ./export-engine:/app
+      - ./test-assets:/data
+    ports:
+      - "3001:3001"
+    networks:
+      - color-net
+
+networks:
+  color-net:
+    name: color-net

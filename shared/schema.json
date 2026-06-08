@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://color.local/schema.json",
+  "title": "COLOR Shared Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Scene": {
+      "$ref": "#/$defs/Scene"
+    },
+    "Job": {
+      "$ref": "#/$defs/Job"
+    },
+    "LUTResult": {
+      "$ref": "#/$defs/LUTResult"
+    }
+  },
+  "$defs": {
+    "Scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "start_frame",
+        "end_frame",
+        "midpoint_frame",
+        "start_timecode",
+        "end_timecode",
+        "cluster_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "midpoint_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_timecode": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+        },
+        "end_timecode": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}:\\d{2}:\\d{2}$"
+        },
+        "cluster_id": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "status",
+        "progress",
+        "video_path",
+        "preset",
+        "ref_image_path",
+        "preset_weight",
+        "style_strength"
+      ],
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "processing",
+            "completed",
+            "failed"
+          ]
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "video_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref_image_path": {
+          "type": "string"
+        },
+        "preset_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "style_strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "LUTResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "cube_path",
+        "continuity_score"
+      ],
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cube_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "continuity_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}
